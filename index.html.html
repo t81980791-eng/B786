@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Professional portfolio of [Client Name] — showcasing selected work, services, and direct contact." />
+    <title>[Client Name] | Portfolio</title>
+    <style>
+        :root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --text: #18202c;
+  --muted: #556070;
+  --primary: #1d4ed8;
+  --primary-hover: #1e40af;
+  --whatsapp: #16a34a;
+  --whatsapp-hover: #15803d;
+  --border: #e2e8f0;
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Header & Navigation */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(17, 24, 39, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.nav-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+  gap: 16px;
+}
+
+.brand {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.nav-links a:hover {
+  color: #ffffff;
+}
+
+/* Hero */
+.hero {
+  background: #111827;
+  color: #ffffff;
+  padding: 72px 0;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.22);
+  color: #93c5fd;
+  font-size: 0.85rem;
+}
+
+.hero h1 {
+  margin: 0 0 12px;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.2;
+}
+
+.hero-subtitle {
+  max-width: 640px;
+  color: #cbd5e1;
+  margin: 0 0 24px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Sections & Cards */
+.section {
+  padding: 44px 0;
+}
+
+.section h2 {
+  margin: 0 0 18px;
+  font-size: 1.5rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.skills span {
+  background: #eff6ff;
+  color: var(--primary);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.project-card h3 {
+  margin: 0 0 8px;
+}
+
+.project-card p {
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+
+.project-img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 14px;
+  display: block;
+}
+
+.text-link {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.text-link:hover {
+  text-decoration: underline;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 11px 18px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.btn-whatsapp {
+  background: var(--whatsapp);
+  color: #ffffff;
+  margin-top: 8px;
+}
+
+.btn-whatsapp:hover {
+  background: var(--whatsapp-hover);
+}
+
+/* Contact */
+.contact-box {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px;
+  align-items: start;
+}
+
+.direct-info {
+  margin: 12px 0;
+  color: var(--muted);
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact-form label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: 2px solid rgba(29, 78, 216, 0.25);
+  border-color: var(--primary);
+}
+
+/* Footer */
+.site-footer {
+  background: #111827;
+  color: #cbd5e1;
+  padding: 24px 0;
+  margin-top: 24px;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.footer-inner p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.footer-links {
+  display: flex;
+  gap: 16px;
+}
+
+.footer-links a {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.footer-links a:hover {
+  color: #ffffff;
+}
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container nav-wrapper">
+            <a class="brand" href="#home">[Client Name]</a>
+            <nav class="nav-links" aria-label="Primary Navigation">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="container">
+                <p class="eyebrow">Available for Projects</p>
+                <h1>Hi, I'm [Client Name]</h1>
+                <p class="hero-subtitle">
+                    [Client Role, e.g., Web Designer &amp; Front-End Developer] helping businesses build clean, fast,
+                    and reliable digital experiences.
+                </p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="#projects">View Projects</a>
+                    <a class="btn btn-secondary" href="#contact">Hire Me</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section">
+            <div class="container card">
+                <h2>About Me</h2>
+                <p> Write a concise 2–3 sentence summary of the client's experience, core strengths, and the type of
+                    clients they help.</p>
+            </div>
+        </section>
+
+        <section id="projects" class="section">
+            <div class="container">
+                <h2>Selected Work</h2>
+                <div class="grid">
+                    <article class="card project-card">
+                        <h3>Project One Title</h3>
+                        <p>Brief description of the problem solved, key features built, and outcome for the client.</p>
+                        <img class="project-img" src="red car.jfif" alt="Screenshot of Project One">
+                        <a class="text-link" href="" target="_blank" rel="noopener noreferrer">Live Demo →</a>
+                    </article>
+
+                    <article class="card project-card">
+                        <h3>Project Two Title</h3>
+                        <p>Brief description of the layout, user flow, or visual design delivered for this project.</p>
+                        <img class="project-img" src="coming soon.png " alt="Screenshot of Project Two">
+                        <a class="text-link" href=" " target="_blank"
+                            rel="noopener noreferrer">Live Demo →</a>
+                    </article>
+
+                    <article class="card project-card">
+                        <h3>Project Three Title</h3>
+                        <p>Brief description of performance, mobile usability, or custom functionality added.</p>
+                        <img class="project-img" src="beige and white wedding invitation.png" alt="Screenshot of Project Three">
+                        <a class="text-link" href=" " target="_blank"
+                            rel="noopener noreferrer">Live Demo →</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section">
+            <div class="container card contact-box">
+                <div>
+                    <h2>Contact</h2>
+                    <p>Have a project in mind? Send a message or reach out directly on WhatsApp.</p>
+                    <p class="direct-info"><strong>Email:</strong> client@example.com</p>
+                    <a class="btn btn-whatsapp"
+                        href="https://wa.me/923000000000?text=Hello%2C%20I%20would%20like%20to%20discuss%20a%20project."
+                        target="_blank" rel="noopener noreferrer">
+                        Chat on WhatsApp
+                    </a>
+                </div>
+
+                <form class="contact-form" action="https://formspree.io/f/your-form-id" method="POST">
+                    <label for="name">Your Name</label>
+                    <input id="name" name="name" type="text" required placeholder="Enter your name" />
+
+                    <label for="email">Your Email</label>
+                    <input id="email" name="email" type="email" required placeholder="you@example.com" />
+
+                    <label for="message">Project Details</label>
+                    <textarea id="message" name="message" required placeholder="Tell me about your project..."></textarea>
+                    <button class="btn btn-primary" type="submit">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>© 2026 [Client Name]. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#home">Top</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
